@@ -47,6 +47,8 @@ def decode_from_log(obj: Any) -> Any:
 
 class Server:
     def __init__(self, host="127.0.0.1", port=31337, max_clients=64, log_path="append.log"):
+        self._host = host
+        self._port = port
         self._protocol = ProtocolHandler()
         self._kv = {}
         self._expires = {}
@@ -89,7 +91,7 @@ class Server:
         self._replay_log()
 
     def run(self):
-        print("listening on 127.0.0.1:31337")
+        print(f"listening on {self._host}:{self._port}")
         self._server.serve_forever()
 
     def _open_log(self):
@@ -175,9 +177,6 @@ class Server:
 
     def _clear_expire(self, key):
         self._expires.pop(key, None)
-
-    def _normalize_key(self, key):
-        return key
 
     def get(self, key, _from_log: bool = False):
         self._touch_key(key)

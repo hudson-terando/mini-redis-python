@@ -35,7 +35,6 @@ Supported value types include:
 - Strings and binary data
 - Integers
 - Lists
-- Nested structures
 
 ---
 
@@ -147,7 +146,6 @@ This mirrors how real Redis client libraries work.
 ### Requirements
 
 - Python 3.10 or newer
-- Linux or WSL recommended
 
 ---
 
@@ -155,12 +153,15 @@ This mirrors how real Redis client libraries work.
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate
-pip install gevent
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
 
 python -m mini_redis.server
+```
 
+### Example client usage
 
+```python
 from mini_redis.client import Client
 
 c = Client()
@@ -174,4 +175,16 @@ c.incrby("count", 10)
 c.rpush("queue", "job1")
 c.rpush("queue", "job2")
 c.lpop("queue")
+```
+
+---
+
+### Testing
+
+```bash
+pip install pytest
+pytest
+```
+
+The suite covers the wire protocol (`tests/test_protocol.py`) and the server's command logic and persistence/replay (`tests/test_server.py`).
 
